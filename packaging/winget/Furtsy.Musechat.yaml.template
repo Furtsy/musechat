@@ -1,0 +1,8 @@
+# TEMPLATE, not published. Winget requires the manifest repository
+# (microsoft/winget-pkgs) and a public installer URL; enable this once both
+# are reachable without a GitHub login.
+PackageIdentifier: Furtsy.Musechat
+PackageVersion: "@VERSION@"
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.10.0

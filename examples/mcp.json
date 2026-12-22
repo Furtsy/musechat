@@ -1,0 +1,1 @@
+{ "mcpServers": { "musechat": { "command": "musechat", "args": ["mcp"] } } }

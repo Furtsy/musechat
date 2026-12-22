@@ -1,0 +1,15 @@
+version: "2"
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - errorlint
+    - misspell
+    - unconvert
+  exclusions:
+    rules:
+      # Test helpers hand responses back from their post() helper, which
+      # closes the body in t.Cleanup; bodyclose cannot follow that boundary.
+      - path: _test\.go
+        linters:
+          - bodyclose

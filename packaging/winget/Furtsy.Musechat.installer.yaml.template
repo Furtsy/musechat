@@ -1,0 +1,19 @@
+# TEMPLATE, not published. Fill the hashes from checksums.txt.
+PackageIdentifier: Furtsy.Musechat
+PackageVersion: "@VERSION@"
+InstallerLocale: en-US
+MinimumOSVersion: 10.0.0.0
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: musechat.exe
+    PortableCommandAlias: musechat
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/Furtsy/musechat/releases/download/v@VERSION@/musechat_@VERSION@_windows_amd64.zip
+    InstallerSha256: "@SHA256_WINDOWS_AMD64@"
+  - Architecture: arm64
+    InstallerUrl: https://github.com/Furtsy/musechat/releases/download/v@VERSION@/musechat_@VERSION@_windows_arm64.zip
+    InstallerSha256: "@SHA256_WINDOWS_ARM64@"
+ManifestType: installer
+ManifestVersion: 1.10.0

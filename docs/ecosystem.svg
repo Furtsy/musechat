@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="ecoTitle ecoDesc">
+  <title id="ecoTitle">How musechat connects your tools to Muse</title>
+  <desc id="ecoDesc">Your local tools (terminal, OpenAI and Anthropic SDKs, MCP clients, Go SDK) talk to one musechat binary, in-process or on loopback (gateway :11435, MCP :11436). musechat connects out to the Muse cloud over a Noise XX WebSocket carrying protobuf with authenticated account state stored locally with 0600 permissions.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f1a"/>
+      <stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <radialGradient id="blueGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4c8dff" stop-opacity="0.20"/>
+      <stop offset="0.55" stop-color="#4c8dff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#4c8dff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coreBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17223b"/>
+      <stop offset="0.55" stop-color="#111a2e"/>
+      <stop offset="1" stop-color="#0d1526"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151e33"/>
+      <stop offset="1" stop-color="#101728"/>
+    </linearGradient>
+    <linearGradient id="arrowHead" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4c8dff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6ea8ff"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#7c9cd0" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#02050c" flood-opacity="0.55"/>
+    </filter>
+    <filter id="coreShadow" x="-30%" y="-25%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#02050c" flood-opacity="0.6"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 z" fill="#6ea8ff"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 z" fill="#34d399"/>
+    </marker>
+    <clipPath id="coreClip">
+      <rect x="432" y="118" width="336" height="384" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="560" fill="url(#bg)"/>
+  <rect width="1200" height="560" fill="url(#grid)" opacity="0.7"/>
+  <ellipse cx="600" cy="330" rx="520" ry="270" fill="url(#blueGlow)"/>
+
+  <!-- Header -->
+  <text x="600" y="52" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#f8fafc" letter-spacing="-0.5">One binary, every interface</text>
+  <text x="600" y="82" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#93a4bd">Your tools talk to <tspan fill="#c7d5ea">musechat</tspan> in-process or on loopback. <tspan fill="#c7d5ea">musechat</tspan> talks to Muse over an authenticated WebSocket.</text>
+
+  <!-- LEFT: clients -->
+  <text x="36" y="132" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6ea8ff" letter-spacing="2.2">YOUR TOOLS</text>
+
+  <!-- card 1 -->
+  <g filter="url(#softShadow)">
+    <rect x="32" y="148" width="336" height="62" rx="14" fill="url(#cardBg)" stroke="#253553"/>
+  </g>
+  <rect x="48" y="164" width="30" height="30" rx="9" fill="#16233d" stroke="#2c4168"/>
+  <text x="63" y="185" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#34d399">&gt;_</text>
+  <text x="94" y="175" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#e8eef8">Terminal &amp; pipes</text>
+  <text x="94" y="195" font-family="Consolas, monospace" font-size="13" fill="#8ea3c2" textLength="262" lengthAdjust="spacingAndGlyphs">musechat · ask --stdin · fix · commit</text>
+
+  <!-- card 2 -->
+  <g filter="url(#softShadow)">
+    <rect x="32" y="220" width="336" height="62" rx="14" fill="url(#cardBg)" stroke="#253553"/>
+  </g>
+  <rect x="48" y="236" width="30" height="30" rx="9" fill="#16233d" stroke="#2c4168"/>
+  <text x="63" y="256" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#8ab4ff">O</text>
+  <text x="94" y="247" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#e8eef8">OpenAI SDKs &amp; apps</text>
+  <text x="94" y="267" font-family="Consolas, monospace" font-size="13" fill="#8ea3c2" textLength="262" lengthAdjust="spacingAndGlyphs">/v1/chat/completions · /v1/responses</text>
+
+  <!-- card 3 -->
+  <g filter="url(#softShadow)">
+    <rect x="32" y="292" width="336" height="62" rx="14" fill="url(#cardBg)" stroke="#253553"/>
+  </g>
+  <rect x="48" y="308" width="30" height="30" rx="9" fill="#16233d" stroke="#2c4168"/>
+  <text x="63" y="328" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#fbbf6b">A</text>
+  <text x="94" y="319" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#e8eef8">Anthropic SDKs &amp; apps</text>
+  <text x="94" y="339" font-family="Consolas, monospace" font-size="13" fill="#8ea3c2">/v1/messages · count_tokens</text>
+
+  <!-- card 4 -->
+  <g filter="url(#softShadow)">
+    <rect x="32" y="364" width="336" height="62" rx="14" fill="url(#cardBg)" stroke="#253553"/>
+  </g>
+  <rect x="48" y="380" width="30" height="30" rx="9" fill="#16233d" stroke="#2c4168"/>
+  <text x="63" y="400" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#c084fc">M</text>
+  <text x="94" y="391" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#e8eef8">MCP clients</text>
+  <text x="94" y="411" font-family="Consolas, monospace" font-size="13" fill="#8ea3c2">stdio · 127.0.0.1:11436/mcp</text>
+
+  <!-- card 5 -->
+  <g filter="url(#softShadow)">
+    <rect x="32" y="436" width="336" height="62" rx="14" fill="url(#cardBg)" stroke="#253553"/>
+  </g>
+  <rect x="48" y="452" width="30" height="30" rx="9" fill="#16233d" stroke="#2c4168"/>
+  <text x="63" y="472" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#6ea8ff">Go</text>
+  <text x="94" y="463" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#e8eef8">Go SDK &amp; raw gateway</text>
+  <text x="94" y="483" font-family="Consolas, monospace" font-size="13" fill="#8ea3c2">pkg/muse · raw method paths</text>
+
+  <!-- connector spine from clients -->
+  <path d="M 368 179 H 388 V 467 H 368 M 368 251 H 388 M 368 323 H 388 M 368 395 H 388" fill="none" stroke="#3a5a92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="368" cy="179" r="3.5" fill="#6ea8ff"/>
+  <circle cx="368" cy="251" r="3.5" fill="#6ea8ff"/>
+  <circle cx="368" cy="323" r="3.5" fill="#6ea8ff"/>
+  <circle cx="368" cy="395" r="3.5" fill="#6ea8ff"/>
+  <circle cx="368" cy="467" r="3.5" fill="#6ea8ff"/>
+  <line x1="388" y1="323" x2="424" y2="323" stroke="#6ea8ff" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="406" y="310" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#8fb5f5">local</text>
+
+  <!-- CENTER: musechat core -->
+  <g filter="url(#coreShadow)">
+    <rect x="432" y="118" width="336" height="384" rx="22" fill="url(#coreBg)" stroke="#4c8dff" stroke-opacity="0.65" stroke-width="1.7"/>
+  </g>
+  <rect x="432" y="118" width="336" height="43" fill="#4c8dff" fill-opacity="0.09" clip-path="url(#coreClip)"/>
+  <circle cx="461" cy="140" r="4.5" fill="#34d399"/>
+  <text x="474" y="145" font-family="Consolas, monospace" font-size="12.5" fill="#8ea3c2">local binary · :11435 gateway</text>
+  <text x="600" y="194" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="29" font-weight="700" fill="#f8fafc" letter-spacing="-0.4">musechat</text>
+  <text x="600" y="216" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#8ea3c2">in-process or loopback · no Node or Python</text>
+  <line x1="458" y1="234" x2="742" y2="234" stroke="#2a3f66" stroke-width="1"/>
+
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" fill="#d7e2f2">
+    <circle cx="465" cy="256" r="4" fill="#34d399"/><text x="480" y="261">In-process or loopback · bearer key</text>
+    <circle cx="465" cy="287" r="4" fill="#34d399"/><text x="480" y="292">Account pool: --rotate, --queue-wait</text>
+    <circle cx="465" cy="318" r="4" fill="#34d399"/><text x="480" y="323">Private local state · cross-process locks</text>
+    <circle cx="465" cy="349" r="4" fill="#34d399"/><text x="480" y="354">Streaming, opt-in tool emulation, MCP</text>
+    <circle cx="465" cy="380" r="4" fill="#34d399"/><text x="480" y="385">Ask attachments: 10 text files · 2 MiB</text>
+    <circle cx="465" cy="411" r="4" fill="#fbbf6b"/><text x="480" y="416">Experimental agent: file tools stay in folder</text>
+  </g>
+  <rect x="446" y="438" width="308" height="38" rx="12" fill="#0b1220" stroke="#24365a"/>
+  <text x="600" y="462" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#9db2d0">MIT · Go 1.26+ · Linux · macOS · Windows</text>
+
+  <!-- arrow to cloud -->
+  <line x1="770" y1="323" x2="826" y2="323" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrowTeal)"/>
+  <text x="800" y="304" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#6ee7b7">Noise XX</text>
+  <text x="800" y="346" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#7d93b2">WebSocket</text>
+
+  <!-- RIGHT: Muse cloud -->
+  <text x="842" y="132" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#6ee7b7" letter-spacing="2.2">MUSE CLOUD</text>
+  <g filter="url(#softShadow)">
+    <rect x="836" y="148" width="332" height="350" rx="20" fill="url(#cardBg)" stroke="#2b4463" stroke-width="1.4"/>
+  </g>
+  <circle cx="872" cy="186" r="14" fill="#12312c" stroke="#2c6f60"/>
+  <circle cx="872" cy="186" r="4.5" fill="#34d399"/>
+  <text x="898" y="183" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#e8eef8">muse.ai consumer chat</text>
+  <text x="898" y="203" font-family="Consolas, monospace" font-size="12.5" fill="#8ea3c2">your own account · hatch_sess</text>
+  <line x1="860" y1="224" x2="1144" y2="224" stroke="#2a3f66" stroke-width="1"/>
+
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" fill="#d7e2f2">
+    <circle cx="870" cy="254" r="3.5" fill="#6ea8ff"/><text x="884" y="259">Noise XX WebSocket session</text>
+    <circle cx="870" cy="288" r="3.5" fill="#6ea8ff"/><text x="884" y="293">Live NDJSON hints + adaptive polling</text>
+    <circle cx="870" cy="322" r="3.5" fill="#6ea8ff"/><text x="884" y="327">Chats, search, rename, archive, delete</text>
+    <circle cx="870" cy="356" r="3.5" fill="#6ea8ff"/><text x="884" y="361">Protobuf-over-Noise gateway routes</text>
+  </g>
+  <rect x="858" y="398" width="288" height="76" rx="12" fill="#0c1424" stroke="#223250"/>
+  <text x="874" y="422" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fbbf6b" letter-spacing="1.4">UNOFFICIAL PROTOCOL</text>
+  <text x="874" y="442" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#93a4bd">Undocumented consumer web protocol;</text>
+  <text x="874" y="459" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#93a4bd">can change. Not affiliated with Meta.</text>
+
+  <!-- bottom caption -->
+  <text x="600" y="536" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#7d93b2">In-process or on loopback · no relay or hosted middleman: requests leave your machine only to Muse (or your configured proxy). No telemetry.</text>
+</svg>

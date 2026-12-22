@@ -1,0 +1,39 @@
+# TEMPLATE, not active. Copy to Formula/musechat.rb in your tap repo
+# (e.g. Furtsy/homebrew-tap) and replace every @PLACEHOLDER@.
+# GoReleaser's `brews:` section can generate this automatically; see packaging/README.md.
+class Musechat < Formula
+  desc "Unofficial terminal client for Muse (muse.ai)"
+  homepage "https://github.com/Furtsy/musechat"
+  version "@VERSION@" # without leading v
+  license "MIT"
+
+  on_macos do
+    on_arm do
+      url "https://github.com/Furtsy/musechat/releases/download/v@VERSION@/musechat_@VERSION@_darwin_arm64.tar.gz"
+      sha256 "@SHA256_DARWIN_ARM64@"
+    end
+    on_intel do
+      url "https://github.com/Furtsy/musechat/releases/download/v@VERSION@/musechat_@VERSION@_darwin_amd64.tar.gz"
+      sha256 "@SHA256_DARWIN_AMD64@"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/Furtsy/musechat/releases/download/v@VERSION@/musechat_@VERSION@_linux_arm64.tar.gz"
+      sha256 "@SHA256_LINUX_ARM64@"
+    end
+    on_intel do
+      url "https://github.com/Furtsy/musechat/releases/download/v@VERSION@/musechat_@VERSION@_linux_amd64.tar.gz"
+      sha256 "@SHA256_LINUX_AMD64@"
+    end
+  end
+
+  def install
+    bin.install "musechat"
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/musechat --version")
+  end
+end

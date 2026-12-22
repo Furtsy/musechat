@@ -1,0 +1,38 @@
+# Go build output
+/musechat
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage*
+
+# Logs and local files
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Local Muse session — contains live credentials
+/session.json
+/accounts/
+/accounts.json
+/.muse-state/
+/.cookies.txt
+/cookies.txt
+/storage_state.json
+
+# Outputs that hold chat transcripts or copies of your working files
+/muse-export/
+/agent-backups/
+
+# Editors and tooling
+.idea/
+.vscode/
+*.swp
+*.bak
+*.pprof
+go.work
+go.work.sum

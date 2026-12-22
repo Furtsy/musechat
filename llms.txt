@@ -1,0 +1,55 @@
+# musechat
+
+> Unofficial, single-binary Go terminal client for Meta's Muse consumer chat (muse.ai): full-screen TUI, scriptable one-shot and stdin prompts, a local OpenAI Chat Completions + Responses + Anthropic Messages compatible gateway, an MCP stdio/HTTP server, raw access to known gateway methods, and a Go SDK. Your session is sent only to Muse (or your proxy); there is no relay server.
+
+Status: v0.2.1; consumer protocol is undocumented and may break. `serve` and `agent` are experimental.
+
+## Install
+
+- Prebuilt: `curl -fsSL https://raw.githubusercontent.com/Furtsy/musechat/main/scripts/install.sh | sh` (macOS/Linux), `irm https://raw.githubusercontent.com/Furtsy/musechat/main/scripts/install.ps1 | iex` (Windows). Pin with `VERSION=v0.2.1` / `-Version v0.2.1`.
+- Source: `go install github.com/Furtsy/musechat/cmd/musechat@latest` (Go 1.26+; releases build with Go 1.27.5)
+
+## Common commands
+
+- `musechat` — full-screen chat (signs in first if needed)
+- `musechat ask "question"` / `git diff | musechat ask --stdin "review this"`
+- `musechat ask --file notes.md "summarize"` — text files only, UTF-8, up to 10 files, 1 MiB each, 2 MiB total
+- `musechat commit` — Conventional Commit from staged diff
+- `musechat serve` — loopback OpenAI/Responses/Anthropic gateway at `127.0.0.1:11435`
+- `musechat mcp` / `musechat mcp --http 127.0.0.1:11436` — MCP server (revision `2025-06-18`; tools: muse_ask, muse_chats, muse_history, muse_search, muse_export; recent chats as resources)
+- `musechat raw --list` / `musechat raw <method> [--param k=v] [--query k=v] [--body JSON|@file|-] [--out FILE]`
+- `musechat skill install` — install bundled agent skill to `~/.agents/skills/musechat/SKILL.md`
+- `musechat agent "task"` — experimental bounded local coding loop
+- `musechat export --all` / `musechat search "query"` — local chat archive and search; `musechat search --remote "query" [--limit N] [--session ID] [--json]` searches the account
+- `musechat rename <chat> <title>`, `pin`, `unpin`, `archive`, `unarchive`, `delete <id|prefix> --yes` — remote chat management (list number, session ID or unique prefix; `delete --yes` requires an ID)
+- `musechat doctor` / `musechat doctor --online` (adds a saved-session `/api/auth/check` probe; exit 3 if rejected) / `musechat demo` (offline sample UI) / `musechat help`
+- TUI and line-mode REPL share slash commands: `/new`, `/chats`, `/open`, `/history`, `/find`, `/copy`, `/export`, `/status`, `/account`, `/accounts`, `/rename`, `/pin`, `/unpin`, `/archive`, `/unarchive`, `/delete --yes`, `/search`, `/exit`.
+- Input history is stored in `<state>/tui-history`; disable with `tui_history = false` or `MUSECHAT_NO_HISTORY=1`.
+- Non-TTY sessions refuse destructive `/account add`, `/account remove` (needs `--yes`) and `/delete --yes`.
+
+## Gateway notes
+
+- Endpoints: `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages`, `POST /v1/messages/count_tokens`, `GET /v1/models`, `GET /v1/models/{id}`, `GET /healthz`, `GET /metrics`.
+- Auth: `Authorization: Bearer <key>` or `X-Api-Key`; the key is generated and printed at startup if none is configured, or set with `--api-key-file` (preferred) / `MUSE_API_KEY` (or `--api-key`, which is visible in shell history and the process list).
+- `X-Muse-Session` keeps OpenAI conversations on one Muse session; otherwise stateless.
+- `--rotate` uses all saved accounts, one concurrent request per account; `--queue-wait` bounds waiting before `429`.
+- `--emulate-tools` (or `serve_emulate_tools = true`) opts into prompt-level tool calling on Chat Completions, Responses and Anthropic Messages. One `TOOLCALL:` per reply; tools are never executed server-side; `502 tool_call_required` when required tools are missing. Limits: 64 tools, 64 KiB of definitions, 32 KiB per result. Emulated streams start with a `: keepalive` SSE comment, and tool-call replies are buffer-then-emitted.
+- Anthropic routes return Anthropic-shaped error envelopes (auth, validation, rate-limit, backend). Wrong HTTP methods return a route-aware JSON `405` with `Allow`.
+- Without emulation, tools/functions, non-text content parts, `n > 1`, non-text `response_format`, stop sequences, assistant `tool_calls`/`function_call`, and trailing non-user messages are rejected with `400 invalid_request_error` instead of being ignored. Token usage values are deterministic estimates.
+
+## Docs
+
+- [README](README.md)
+- [Changelog](CHANGELOG.md)
+- [Releases](https://github.com/Furtsy/musechat/releases)
+- [Releasing](docs/releasing.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Recipes](docs/recipes.md)
+- [Install](docs/install.md)
+- [Usage](docs/usage.md)
+- [Gateway](docs/gateway.md)
+- [Configuration](docs/configuration.md)
+- [Go SDK](docs/sdk.md)
+- [Coding agent](docs/agent.md)
+- [Agent skill](skills/musechat/SKILL.md)
+- [Security](SECURITY.md)

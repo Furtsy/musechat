@@ -1,0 +1,101 @@
+version: 2
+project_name: musechat
+
+builds:
+  - id: musechat
+    main: ./cmd/musechat
+    binary: musechat
+    env: [CGO_ENABLED=0]
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    ldflags:
+      - -s -w -X github.com/Furtsy/musechat/internal/cli.Version={{.Version}}
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    name_template: "musechat_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - THIRD_PARTY_NOTICES.md
+      - LICENSES/nikships-muse-cli.txt
+      - README.md
+      - CHANGELOG.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+changelog:
+  sort: asc
+  use: git
+  filters:
+    exclude:
+      - '^docs?:'
+      - '^test:'
+      - '^chore:'
+      - '^ci:'
+      - 'Merge pull request'
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\([[:word:]]+\))??!?:.+$'
+      order: 0
+    - title: Bug fixes
+      regexp: '^.*?fix(\([[:word:]]+\))??!?:.+$'
+      order: 1
+    - title: Performance
+      regexp: '^.*?perf(\([[:word:]]+\))??!?:.+$'
+      order: 2
+    - title: Other
+      order: 999
+
+release:
+  draft: false
+  # Tags such as v0.2.0-rc.1 publish as pre-releases, never as "latest".
+  prerelease: auto
+
+# ---------------------------------------------------------------------------
+# Disabled templates. Enabling any of these needs the maintainer's own public
+# tap / bucket repositories and a token with write access to them. See
+# packaging/README.md. Nothing below is active until those repositories exist.
+# ---------------------------------------------------------------------------
+
+# homebrew_casks / brews (pick one; Homebrew prefers casks for prebuilt binaries):
+# brews:
+#   - name: musechat
+#     repository:
+#       owner: Furtsy
+#       name: homebrew-tap          # create this repo first
+#       token: "{{ .Env.TAP_GITHUB_TOKEN }}"
+#     homepage: https://github.com/Furtsy/musechat
+#     description: Unofficial terminal client for Muse (muse.ai)
+#     license: MIT
+#     test: |
+#       system "#{bin}/musechat", "--version"
+
+# scoops:
+#   - name: musechat
+#     repository:
+#       owner: Furtsy
+#       name: scoop-bucket          # create this repo first
+#       token: "{{ .Env.TAP_GITHUB_TOKEN }}"
+#     homepage: https://github.com/Furtsy/musechat
+#     description: Unofficial terminal client for Muse (muse.ai)
+#     license: MIT
+
+# SBOM for every archive (syft is installed by release.yml).
+sboms:
+  - artifacts: archive
+
+# Keyless cosign signing of checksums.txt. release.yml grants id-token: write
+# and installs cosign; verification needs no shared public key.
+signs:
+  - cmd: cosign
+    signature: "${artifact}.sigstore.json"
+    args: ["sign-blob", "--bundle=${signature}", "${artifact}", "--yes"]
+    artifacts: checksum

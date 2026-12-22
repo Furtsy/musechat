@@ -1,0 +1,9 @@
+# Gitleaks' built-in rules, plus one path-scoped exception.
+[extend]
+useDefault = true
+
+# internal/textutil/redact_test.go contains deliberately fake values for the
+# redactor tests. Real secrets anywhere else still fail the scan.
+[allowlist]
+description = "Fake credentials used to test internal/textutil.Redact"
+paths = ['''internal[/\\]textutil[/\\]redact_test\.go''']

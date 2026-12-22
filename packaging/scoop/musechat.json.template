@@ -1,0 +1,31 @@
+{
+  "version": "@VERSION@",
+  "description": "Unofficial terminal client for Muse (muse.ai)",
+  "homepage": "https://github.com/Furtsy/musechat",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Furtsy/musechat/releases/download/v@VERSION@/musechat_@VERSION@_windows_amd64.zip",
+      "hash": "@SHA256_WINDOWS_AMD64@"
+    },
+    "arm64": {
+      "url": "https://github.com/Furtsy/musechat/releases/download/v@VERSION@/musechat_@VERSION@_windows_arm64.zip",
+      "hash": "@SHA256_WINDOWS_ARM64@"
+    }
+  },
+  "bin": "musechat.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/Furtsy/musechat/releases/download/v$version/musechat_$version_windows_amd64.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/Furtsy/musechat/releases/download/v$version/musechat_$version_windows_arm64.zip"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/checksums.txt"
+    }
+  }
+}

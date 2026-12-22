@@ -1,0 +1,13 @@
+# TEMPLATE, not published.
+PackageIdentifier: Furtsy.Musechat
+PackageVersion: "@VERSION@"
+PackageLocale: en-US
+Publisher: Furtsy
+PublisherUrl: https://github.com/Furtsy
+PackageName: Musechat
+PackageUrl: https://github.com/Furtsy/musechat
+License: MIT
+ShortDescription: Unofficial terminal client for Muse (muse.ai)
+Description: A CLI, TUI, MCP server and local OpenAI/Anthropic-compatible API for Muse.
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img" aria-labelledby="hiwTitle hiwDesc">
+  <title id="hiwTitle">How musechat talks to Muse</title>
+  <desc id="hiwDesc">Four steps: a client asks through the TUI, pipe, local API gateway, MCP or Go SDK; musechat validates and prepares the request using private local state and a pooled account; it opens an encrypted Noise XX WebSocket to the Muse cloud with your own account and no relay in between; the reply streams back in the caller's format as Markdown, SSE, MCP progress or tool-call blocks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0f1a"/>
+      <stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#7c9cd0" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4c8dff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#4c8dff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151f35"/>
+      <stop offset="1" stop-color="#101728"/>
+    </linearGradient>
+    <linearGradient id="step" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c8dff"/>
+      <stop offset="1" stop-color="#2f6fe0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#02050c" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 z" fill="#4c8dff"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="560" fill="url(#bg)"/>
+  <rect width="1100" height="560" fill="url(#grid)" opacity="0.75"/>
+  <ellipse cx="550" cy="250" rx="520" ry="230" fill="url(#glow)"/>
+
+  <text x="550" y="50" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="700" fill="#f8fafc" letter-spacing="-0.4">How musechat talks to Muse</text>
+  <text x="550" y="79" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#93a4bd">A local client for an undocumented consumer protocol.</text>
+
+  <!-- STEP 1 -->
+  <g filter="url(#shadow)"><rect x="22" y="128" width="234" height="276" rx="18" fill="url(#card)" stroke="#24365a" stroke-width="1.3"/></g>
+  <circle cx="58" cy="164" r="17" fill="url(#step)"/>
+  <text x="58" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#ffffff">1</text>
+  <text x="86" y="161" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ea8ff" letter-spacing="1.8">CLIENT</text>
+  <text x="86" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#8ea3c2">asks</text>
+  <text x="40" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#f1f5fb">Ask</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#a9b7cc">
+    <text x="40" y="244">A terminal, pipe, TUI,</text>
+    <text x="40" y="264">OpenAI / Anthropic SDK,</text>
+    <text x="40" y="284">MCP client or Go SDK</text>
+    <text x="40" y="304">sends one request.</text>
+  </g>
+  <rect x="40" y="336" width="198" height="42" rx="10" fill="#0b1220" stroke="#223250"/>
+  <text x="52" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#8ab4ff">TUI · pipes · API</text>
+  <text x="40" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#859bb8">stdin · HTTP · stdio</text>
+
+  <line x1="258" y1="266" x2="292" y2="266" stroke="#4c8dff" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- STEP 2 -->
+  <g filter="url(#shadow)"><rect x="296" y="128" width="234" height="276" rx="18" fill="url(#card)" stroke="#24365a" stroke-width="1.3"/></g>
+  <circle cx="332" cy="164" r="17" fill="url(#step)"/>
+  <text x="332" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#ffffff">2</text>
+  <text x="360" y="161" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ea8ff" letter-spacing="1.8">LOCAL</text>
+  <text x="360" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#8ea3c2">prepares</text>
+  <text x="314" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#f1f5fb">Prepare &amp; guard</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#a9b7cc">
+    <text x="314" y="244">Checks the request and</text>
+    <text x="314" y="264">limits, picks an account from</text>
+    <text x="314" y="284">the pool, loads private state</text>
+    <text x="314" y="304">under a cross-process lock.</text>
+  </g>
+  <rect x="314" y="336" width="198" height="42" rx="10" fill="#0b1220" stroke="#223250"/>
+  <text x="326" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#34d399">local · lock · pool</text>
+  <text x="314" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#859bb8">&lt;state&gt;/session.json</text>
+
+  <line x1="532" y1="266" x2="566" y2="266" stroke="#4c8dff" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- STEP 3 -->
+  <g filter="url(#shadow)"><rect x="570" y="128" width="234" height="276" rx="18" fill="url(#card)" stroke="#3461a8" stroke-width="1.6"/></g>
+  <circle cx="606" cy="164" r="17" fill="url(#step)"/>
+  <text x="606" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#ffffff">3</text>
+  <text x="634" y="161" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7" letter-spacing="1.8">WIRE</text>
+  <text x="634" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#8ea3c2">encrypts</text>
+  <text x="588" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#f1f5fb">Noise XX session</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#a9b7cc">
+    <text x="588" y="244">Opens an encrypted</text>
+    <text x="588" y="264">Noise XX WebSocket to</text>
+    <text x="588" y="284">Muse with your own</text>
+    <text x="588" y="304">account. No relay in between.</text>
+  </g>
+  <rect x="588" y="336" width="198" height="42" rx="10" fill="#0b1220" stroke="#223250"/>
+  <text x="600" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#6ee7b7">NDJSON hints · polls</text>
+  <text x="588" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#859bb8">proxy optional</text>
+
+  <line x1="806" y1="266" x2="840" y2="266" stroke="#4c8dff" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- STEP 4 -->
+  <g filter="url(#shadow)"><rect x="844" y="128" width="234" height="276" rx="18" fill="url(#card)" stroke="#24365a" stroke-width="1.3"/></g>
+  <circle cx="880" cy="164" r="17" fill="url(#step)"/>
+  <text x="880" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#ffffff">4</text>
+  <text x="908" y="161" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ea8ff" letter-spacing="1.8">REPLY</text>
+  <text x="908" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#8ea3c2">streams</text>
+  <text x="862" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#f1f5fb">In your format</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#a9b7cc">
+    <text x="862" y="244">Markdown for the TUI,</text>
+    <text x="862" y="264">SSE chunks for API</text>
+    <text x="862" y="284">clients, MCP progress</text>
+    <text x="862" y="304">or tool-call blocks.</text>
+  </g>
+  <rect x="862" y="336" width="198" height="42" rx="10" fill="#0b1220" stroke="#223250"/>
+  <text x="874" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#fbbf6b">SSE · JSON · MD</text>
+  <text x="862" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#859bb8">no relay · your account</text>
+
+  <!-- Bottom guarantees -->
+  <g filter="url(#shadow)"><rect x="22" y="430" width="1056" height="82" rx="16" fill="#10182a" stroke="#223250" stroke-width="1.2"/></g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <circle cx="50" cy="457" r="4" fill="#34d399"/>
+    <text x="64" y="462" font-size="14" font-weight="700" fill="#e8eef8">Local-first by default</text>
+    <text x="64" y="484" font-size="12.5" fill="#8ea3c2">Loopback only · bearer key · host/origin checks</text>
+
+    <line x1="386" y1="446" x2="386" y2="496" stroke="#24365a"/>
+    <circle cx="414" cy="457" r="4" fill="#34d399"/>
+    <text x="428" y="462" font-size="14" font-weight="700" fill="#e8eef8">Private local state</text>
+    <text x="428" y="484" font-size="12.5" fill="#8ea3c2">local files · locks · history opt-out</text>
+
+    <line x1="716" y1="446" x2="716" y2="496" stroke="#24365a"/>
+    <circle cx="744" cy="457" r="4" fill="#fbbf6b"/>
+    <text x="758" y="462" font-size="14" font-weight="700" fill="#e8eef8">Explicit limits</text>
+    <text x="758" y="484" font-size="12.5" fill="#8ea3c2">Doctor checks · clear errors · token estimates</text>
+  </g>
+
+  <text x="550" y="542" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#859bb8">Unofficial client for muse.ai · uses an undocumented protocol that can change · not affiliated with Meta</text>
+</svg>
